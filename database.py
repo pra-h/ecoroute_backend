@@ -7,9 +7,8 @@ def init_db():
     conn = sqlite3.connect(DB_NAME)
     c = conn.cursor()
     c.execute('''CREATE TABLE IF NOT EXISTS orders (
-                    order_id INTEGER PRIMARY KEY,
-                    lat REAL, lon REAL, rural_flag INTEGER,
-                    weather TEXT, time_window TEXT, driver_id INTEGER)''')
+                    order_id INTEGER PRIMARY KEY, lat REAL, lon REAL,
+                    rural_flag INTEGER, weather TEXT, time_window TEXT, driver_id INTEGER)''')
     c.execute('''CREATE TABLE IF NOT EXISTS hubs (
                     hub_id INTEGER PRIMARY KEY AUTOINCREMENT,
                     lat REAL, lon REAL, order_ids TEXT)''')
@@ -18,8 +17,7 @@ def init_db():
                     from_lat REAL, from_lon REAL, to_lat REAL, to_lon REAL,
                     driver_id INTEGER, travel_time_hr REAL)''')
     c.execute('''CREATE TABLE IF NOT EXISTS green_scores (
-                    driver_id INTEGER PRIMARY KEY,
-                    score REAL, co2_saved REAL)''')
+                    driver_id INTEGER PRIMARY KEY, score REAL, co2_saved REAL)''')
     conn.commit()
     conn.close()
 

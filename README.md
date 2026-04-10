@@ -2,7 +2,7 @@
 
 ## 1. Overview
 - FastAPI backend for last‑mile delivery optimization.
-- Implements KMeans clustering, weather‑aware routing, failure prediction, green score leaderboard, and SMS simulation.
+- Implements KMeans clustering, weather‑aware routing, failure prediction, green score leaderboard, SMS simulation, and area‑based delivery filtering.
 - Deployed live on Render.
 
 ## 2. Live API
@@ -17,14 +17,16 @@
 - Hosting: Render (free tier)
 
 ## 4. Available Endpoints
+
 - `GET /health` – Health check
-- `GET /optimize?scenario=rural` – Returns 8 hubs + routes
-- `GET /optimize?scenario=urban` – Returns 4 hubs + routes
+- `GET /optimize?scenario=rural` – Returns 8 hubs + routes (rural mode)
+- `GET /optimize?scenario=urban` – Returns 4 hubs + routes (urban mode)
 - `GET /baseline` – Naive routing metrics (for comparison)
 - `GET /predict_failure?order_id=1` – Failure probability (0–1)
-- `GET /send_sms?phone_number=&message=` – Mock SMS (real proof in deck)
+- `POST /send_sms?phone_number=...&message=...` – Mock SMS (real proof in deck)
 - `GET /green_score` – Top 5 drivers by CO₂ saved
 - `GET /metrics` – Before/after comparison table
+- `GET /deliveries_by_area?country=&state=&district=&area_name=` – Filter deliveries by location (country, state, district, or free text)
 
 ### Example Response – `/optimize?scenario=rural`
 ```json
